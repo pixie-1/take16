@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Com 6th Sem Educational YT Links</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">B.Com Links <span style="font-size:0.5em; color:var(--text-secondary)">6th Sem</span></div>
+        <button id="back-btn" class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+    </nav>
+
+    <div id="view-home" class="view-container active fade-in">
+        <div class="hero-section">
+            <h1 class="hero-title">Select Your Stream</h1>
+            
+            <div class="stream-grid">
+                <div class="glass-card" onclick="openStream('General')">
+                    <div class="card-icon"><i class="fas fa-book-open"></i></div>
+                    <div class="card-title">General</div>
+                </div>
+                <div class="glass-card" onclick="openStream('Honors')">
+                    <div class="card-icon"><i class="fas fa-award"></i></div>
+                    <div class="card-title">Honors</div>
+                </div>
+                <div class="glass-card" onclick="openStream('Analytics')">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="card-title">Analytics</div>
+                </div>
+                <div class="glass-card" onclick="openStream('Computers')">
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="card-title">Computers</div>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> 
+                <strong>Warning:</strong> Do not depend solely on this website for examinations. 
+                These are external YouTube links organized for convenience. 
+                Always refer to your official syllabus and textbooks.
+            </div>
+        </div>
+    </div>
+
+    <div id="view-dashboard" class="view-container">
+        <div class="dashboard-header">
+            <h2 id="stream-title">Stream Name</h2>
+            <p style="color: var(--text-secondary);">Select a subject to view video links</p>
+        </div>
+        <div id="subject-grid" class="subject-grid">
+            </div>
+    </div>
+
+    <div id="view-units" class="view-container">
+        <h2 id="subject-title-header" style="margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom:10px;">Subject Name</h2>
+        <div id="units-container">
+            </div>
+    </div>
+
+    <script src="data.js"></script>
+
+    <script>
+        let currentStream = '';
+        let navigationHistory = [];
+        const backBtn = document.getElementById('back-btn');
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-container').forEach(el => {
+                el.classList.remove('active');
+                el.classList.remove('fade-in');
+            });
+            const target = document.getElementById(viewId);
+            target.classList.add('active');
+            target.classList.add('fade-in');
+
+            if (viewId === 'view-home') {
+                backBtn.style.display = 'none';
+                navigationHistory = [];
+            } else {
+                backBtn.style.display = 'block';
+            }
+        }
+
+        function openStream(streamName) {
+            currentStream = streamName;
+            document.getElementById('stream-title').innerText = streamName + " Stream";
+            const grid = document.getElementById('subject-grid');
+            grid.innerHTML = ''; 
+
+            if (bcomData[streamName]) {
+                Object.keys(bcomData[streamName]).forEach(subject => {
+                    const card = document.createElement('div');
+                    card.className = 'subject-card';
+                    card.innerHTML = `<div class="subject-name">${subject}</div><div class="subject-meta">View Links <i class="fas fa-chevron-right"></i></div>`;
+                    card.onclick = () => openUnits(subject);
+                    grid.appendChild(card);
+                });
+            }
+            navigationHistory.push('view-home');
+            switchView('view-dashboard');
+        }
+
+        function openUnits(subjectName) {
+            document.getElementById('subject-title-header').innerText = subjectName;
+            const container = document.getElementById('units-container');
+            container.innerHTML = '';
+            
+            const units = bcomData[currentStream][subjectName];
+            let hasContent = false;
+
+            units.forEach(unitObj => {
+                if (unitObj.links.length > 0) {
+                    hasContent = true;
+                    // Create Unit Section
+                    const unitSection = document.createElement('div');
+                    unitSection.className = 'unit-section';
+                    unitSection.innerHTML = `<h3 class="unit-title">${unitObj.unit}</h3>`;
+
+                    // Create Grid for this unit
+                    const grid = document.createElement('div');
+                    grid.className = 'thumbnail-grid';
+
+                    unitObj.links.forEach(link => {
+                        const card = createThumbnailCard(link);
+                        grid.appendChild(card);
+                    });
+
+                    unitSection.appendChild(grid);
+                    container.appendChild(unitSection);
+                }
+            });
+
+            if (!hasContent) {
+                container.innerHTML = "<p style='color:#666; text-align:center;'>No links available yet.</p>";
+            }
+
+            navigationHistory.push('view-dashboard');
+            switchView('view-units');
+        }
+
+        function createThumbnailCard(link) {
+            let videoId = "";
+            let isPlaylist = false;
+            let thumbnail = "";
+
+            if (link.includes("list=")) {
+                isPlaylist = true;
+                const urlParams = new URLSearchParams(new URL(link).search);
+                videoId = urlParams.get("list");
+                thumbnail = "https://cdn-icons-png.flaticon.com/512/566/566045.png"; // Fallback/Generic icon
+            } else {
+                if (link.includes("youtu.be/")) videoId = link.split("youtu.be/")[1].split("?")[0];
+                else if (link.includes("watch?v=")) videoId = link.split("v=")[1].split("&")[0];
+                thumbnail = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+            }
+
+            const a = document.createElement('a');
+            a.href = link;
+            a.target = "_blank"; // Opens in new tab/app
+            a.className = 'video-thumb-card';
+            
+            a.innerHTML = `
+                <div class="thumb-wrapper">
+                    <img src="${thumbnail}" loading="lazy">
+                    <div class="play-overlay"><i class="fas fa-${isPlaylist ? 'list' : 'play'}"></i></div>
+                </div>
+                <div class="thumb-info">
+                    <span class="thumb-label">${isPlaylist ? 'Full Playlist' : 'Watch Video'}</span>
+                    <i class="fas fa-external-link-alt" style="font-size:0.8em"></i>
+                </div>
+            `;
+            return a;
+        }
+
+        function goBack() {
+            if (navigationHistory.length > 0) {
+                const previousView = navigationHistory.pop();
+                switchView(previousView);
+                if (previousView === 'view-home') navigationHistory = [];
+            }
+        }
+    </script>
+</body>
+</html>

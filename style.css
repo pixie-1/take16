@@ -1,0 +1,194 @@
+/* --- B.COM EDTECH THEME (FULLY INTERACTIVE) --- */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-color: #00d2ff;
+    --accent-glow: rgba(0, 210, 255, 0.4);
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding-bottom: 50px; 
+    overflow-x: hidden;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+
+/* --- NAVIGATION --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 5%; background: rgba(0,0,0,0.6); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 100;
+}
+.logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+
+.back-btn { 
+    background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); 
+    color: #fff; padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; cursor: pointer; display: none; 
+    transition: all 0.2s ease;
+}
+.back-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.2); }
+
+/* --- LAYOUT MANAGERS --- */
+.view-container { padding: 25px 5%; display: none; }
+.view-container.active { display: block; }
+
+/* --- SHARED "GLASS TOUCH" INTERACTION --- 
+   This class applies the Shine, Pop, and Click effects to ANY element 
+*/
+.glass-touch {
+    background: var(--glass-bg); 
+    border: 1px solid var(--glass-border);
+    border-radius: 16px; 
+    cursor: pointer;
+    position: relative; 
+    overflow: hidden; /* Keeps the shine inside */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* The Shine Effect */
+.glass-touch::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+/* Mobile Click */
+.glass-touch:active { 
+    transform: scale(0.96); 
+    background: rgba(255,255,255,0.15); 
+    border-color: rgba(255,255,255,0.3);
+}
+
+/* Desktop Hover */
+@media (hover: hover) {
+    .glass-touch:hover { 
+        transform: translateY(-5px); 
+        box-shadow: 0 15px 30px var(--accent-glow); 
+        border-color: var(--accent-color); 
+    }
+}
+
+/* --- HOME: STREAM GRID --- */
+.hero-section { text-align: center; margin-top: 20px; }
+.hero-title { font-size: 1.8rem; margin-bottom: 30px; font-weight: 800; }
+.stream-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 800px; margin: 0 auto; }
+
+/* Using the shared class properties manually for specific tweaks */
+.glass-card {
+    /* Inherits all "glass-touch" logic via CSS grouping if we wanted, 
+       but keeping explicit here for clarity */
+    @extend .glass-touch; 
+    padding: 30px 15px; text-align: center;
+}
+/* Re-applying the Glass Touch Logic Explicitly to .glass-card */
+.glass-card {
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    padding: 30px 15px; border-radius: 20px; text-align: center; cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+.glass-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%); pointer-events: none; }
+.glass-card:active { transform: scale(0.96); background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+@media (hover: hover) { .glass-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px var(--accent-glow); border-color: var(--accent-color); } }
+
+.card-icon { font-size: 2rem; margin-bottom: 15px; color: var(--accent-color); }
+.card-title { font-size: 1rem; font-weight: 600; }
+
+/* --- SUBJECT LIST (UPDATED) --- */
+.subject-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+
+.subject-card {
+    /* Identical to Stream Cards now */
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    padding: 22px; border-radius: 16px; 
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+/* Shine */
+.subject-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%); pointer-events: none; }
+
+/* Interaction */
+.subject-card:active { transform: scale(0.96); background: rgba(255,255,255,0.1); }
+@media (hover: hover) { .subject-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); border-color: var(--accent-color); } }
+
+.subject-name { font-weight: 600; font-size: 1.1rem; }
+.subject-meta { color: var(--text-secondary); font-size: 0.8rem; }
+
+
+/* --- VIDEO THUMBNAILS (UPDATED) --- */
+.unit-section { margin-bottom: 35px; }
+.unit-title { 
+    font-size: 0.95rem; color: var(--accent-color); margin-bottom: 15px; 
+    text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+    display: flex; align-items: center; gap: 10px;
+}
+.unit-title::after { content: ''; flex-grow: 1; height: 1px; background: var(--glass-border); }
+
+.thumbnail-grid { 
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; 
+}
+
+.video-thumb-card {
+    display: block; text-decoration: none; color: white;
+    background: #151515; border-radius: 12px; overflow: hidden;
+    border: 1px solid transparent;
+    position: relative; /* For the shine */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+}
+
+/* Shine on Thumbnails */
+.video-thumb-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%); pointer-events: none; z-index: 2; }
+
+/* Interaction */
+.video-thumb-card:active { transform: scale(0.95); opacity: 0.9; }
+@media (hover: hover) { 
+    .video-thumb-card:hover { 
+        transform: translateY(-5px); 
+        box-shadow: 0 15px 30px rgba(0,0,0,0.6); 
+        border-color: var(--accent-color); 
+    } 
+}
+
+.thumb-wrapper { position: relative; width: 100%; aspect-ratio: 16/9; }
+.thumb-wrapper img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.3s; }
+.video-thumb-card:hover img { opacity: 1; }
+
+.play-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.2); z-index: 1;
+}
+.play-overlay i { font-size: 2.5rem; color: rgba(255,255,255,0.9); drop-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+
+.thumb-info { 
+    padding: 12px; font-size: 0.8rem; background: #1a1a1a; 
+    display: flex; justify-content: space-between; align-items: center; color: #ccc; border-top: 1px solid #333;
+}
+
+/* --- DISCLAIMER --- */
+.disclaimer {
+    margin-top: 50px; padding: 15px;
+    background: rgba(255, 99, 71, 0.08); border: 1px solid rgba(255, 99, 71, 0.15);
+    border-radius: 12px; color: #ff8a80; font-size: 0.8rem; line-height: 1.5;
+}
+
+/* --- DESKTOP --- */
+@media (min-width: 768px) {
+    .stream-grid { grid-template-columns: repeat(4, 1fr); gap: 25px; }
+    .subject-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .hero-title { font-size: 2.5rem; }
+}
